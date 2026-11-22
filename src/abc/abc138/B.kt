@@ -1,41 +1,20 @@
 package abc.abc138
 
 fun main() {
-
+    val n = readln().toInt()
+    val a = readln().split(" ").map { it.toInt() }.toIntArray()
+    val solver = inverseSumSolver(n, a)
+    println(solver.solve())
 }
-
-@Suppress("unused")
-private fun chmin(a: IntArray, idx: Int, v: Int): Boolean {
-    if (v < a[idx]) {
-        a[idx] = v
-        return true
+private class inverseSumSolver(
+    private val length : Int,
+    private val array : IntArray
+){
+    fun solve() : Double {
+        var sum = 0.0
+        for (i in 0 until length) {
+            sum += 1.0 / array[i]
+        }
+        return 1.0/sum
     }
-    return false
-}
-
-@Suppress("unused")
-private fun chmax(a: IntArray, idx: Int, v: Int): Boolean {
-    if (v > a[idx]) {
-        a[idx] = v
-        return true
-    }
-    return false
-}
-
-@Suppress("unused")
-private fun chmin(a: LongArray, idx: Int, v: Long): Boolean {
-    if (v < a[idx]) {
-        a[idx] = v
-        return true
-    }
-    return false
-}
-
-@Suppress("unused")
-private fun chmax(a: LongArray, idx: Int, v: Long): Boolean {
-    if (v > a[idx]) {
-        a[idx] = v
-        return true
-    }
-    return false
 }
